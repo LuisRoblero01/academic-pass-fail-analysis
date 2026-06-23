@@ -1,0 +1,1282 @@
+\documentclass[11pt,a4paper]{article}
+
+% ── Encoding & Language ──────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{csquotes}
+\usepackage{microtype}
+
+% ── Mathematics & Statistics ─────────────────────────────────────
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+% ── Tables ───────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{siunitx}
+
+% ── Graphics ─────────────────────────────────────────────────────
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\usepackage{float}
+\usepackage{subcaption}
+
+% ── Geometry & Layout ────────────────────────────────────────────
+\usepackage[top=2.54cm, bottom=2.54cm, left=2.54cm, right=2.54cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\fancyhead[L]{\small Statistical Analysis \textemdash\ FCFM}
+\fancyhead[R]{}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ── Captions & References ────────────────────────────────────────
+\usepackage[hypcap=true]{caption}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!60!black,
+  citecolor=blue!60!black,
+  pdftitle={Statistical Analysis of Pass and Fail Rates at the Faculty of Physical-Mathematical Sciences (2016--2023)},
+  pdfauthor={Luis Roblero}
+}
+\pdfstringdefDisableCommands{%
+  \let\'\empty%
+}
+\usepackage{xcolor}
+
+% ── Enumeration & Appendix ────────────────────────────────────────
+\usepackage{enumitem}
+\usepackage[toc,page]{appendix}
+
+% ── Colors for tables ────────────────────────────────────────────
+\usepackage{colortbl}
+\definecolor{rojo-claro}{rgb}{1,0.85,0.85}
+\definecolor{verde-claro}{rgb}{0.85,1,0.85}
+\definecolor{azul-claro}{rgb}{0.85,0.9,1}
+
+% ══════════════════════════════════════════════════════════════════
+\begin{document}
+
+% ── TITLE PAGE ────────────────────────────────────────────────────
+\begin{titlepage}
+\begin{center}
+\vspace*{2.5cm}
+
+{\Huge \textbf{Statistical Analysis of Pass and}\\[0.3cm]
+\textbf{Fail Rates at the}\\[0.3cm]
+\textbf{Facultad de Ciencias F\'isico Matem\'aticas}\\[0.3cm]
+\textbf{(2016--2023)}}
+
+\vspace{1.5cm}
+
+
+
+\vspace{1.5cm}
+
+{\large \textbf{Luis Roblero}}
+
+\vspace{0.5cm}
+
+{\large Facultad de Ciencias F\'isico Matem\'aticas}
+
+\vspace{1cm}
+
+{\large \today}
+
+\vspace{2.5cm}
+
+\begin{abstract}
+\noindent This study analyzes the pass and fail rates of 42 subjects belonging to the
+Physics and Applied Physics degree programs at the Facultad de Ciencias F\'isico
+Matem\'aticas (FCFM), during the period from Fall 2016 to Fall 2023
+(excluding the four semesters affected by the COVID-19 pandemic). Using data provided
+by the Academic Secretary of the Faculty, failure rates and average grades were
+calculated per subject and period, and statistical tests were performed, including
+$\chi^2$ homogeneity tests, $t$-tests for Fall vs.\ Spring, intra-period
+dispersion analysis, and Mann-Kendall trend tests, to evaluate significant differences.
+The results reveal that Classical Mechanics I and Differential Calculus present the
+highest failure rates, both above 40\,\%, followed by other fundamental subjects such
+as Classical Mechanics II, Mathematical Methods in the Physical Sciences, Foundations
+of Mathematics, Advanced Linear Algebra, and Linear Algebra, while
+experimental and elective subjects such as Physics Pedagogy and
+Experimental Physics III show rates below 6\,\%. Significant seasonal patterns,
+bimodal distributions suggesting grading biases among instructors, and correlations
+between subjects were identified, providing evidence-based recommendations for the
+reform of the 2016 Study Plan.
+\end{abstract}
+
+\vspace{1.5cm}
+\noindent\textbf{Keywords:} University failure, pass rates,
+statistical analysis, FCFM, curricular reform, STEM education.
+\end{center}
+\end{titlepage}
+
+% ── TABLE OF CONTENTS ─────────────────────────────────────────────
+\tableofcontents
+\newpage
+
+% ══════════════════════════════════════════════════════════════════
+\section{Introduction}
+% ══════════════════════════════════════════════════════════════════
+
+\subsection{Context}
+
+Higher education in Mexico faces the persistent challenge of high failure
+rates in science, technology, engineering, and mathematics (STEM) areas.
+According to ANUIES data, STEM programs consistently show the highest
+failure and dropout rates in the country \cite{instituto2020}, which
+represents a significant obstacle to training qualified human capital
+in strategic areas for national development.
+
+In particular, the Physics and Applied Physics programs at the Facultad de Ciencias
+F\'isico Matem\'aticas (FCFM) have observed that certain subjects consistently
+present failure rates exceeding 40\,\%, constituting a bottleneck for academic
+progression and timely graduation of students.
+
+The FCFM offers five degree programs: Physics, Applied Physics, Mathematics,
+Applied Mathematics, and Actuarial Science. This study focuses exclusively on
+the Physics and Applied Physics programs, whose current curriculum
+(2016 Plan) is being evaluated for a curricular reform. The relevance of this
+analysis lies in providing quantitative evidence for academic decision-making,
+allowing the identification of critical areas requiring priority attention.
+
+Previous studies have documented the relationship between high failure rates and
+factors such as students' previous preparation, teaching methodologies,
+and institutional conditions \cite{tinto1993, seymour1997}. In the context of
+STEM education, Freeman et al.\ \cite{freeman2014} demonstrated that active
+learning methodologies significantly reduce failure rates
+compared to traditional instruction. In Mexico, Ruiz et al.\ \cite{ruiz2018}
+identified that factors associated with failure in STEM areas include
+deficiencies in basic mathematics, lack of study habits, and the
+heterogeneity in the preparation of incoming students.
+
+\subsection{Objectives}
+
+The general objective of this study is to perform a detailed analysis of the pass and
+fail rates in the subjects offered by the FCFM for the
+Physics and Applied Physics degree programs, in order to identify patterns,
+trends, and areas for improvement that inform the reform of the 2016 Study Plan.
+
+The specific objectives are:
+\begin{enumerate}
+\item Calculate and compare the failure rates and average grades of each
+subject over 11 academic periods (2016--2023).
+\item Identify the subjects with the highest and lowest failure rates.
+\item Analyze the temporal variability of failure rates for each subject,
+including intra-period dispersion.
+\item Evaluate the Fall/Spring seasonal pattern as possible evidence of
+differences in course instruction.
+\item Examine correlations between failure rates of different subjects.
+\item Detect significant temporal trends using Mann-Kendall tests.
+\item Provide evidence-based recommendations for curricular reform.
+\end{enumerate}
+
+% ══════════════════════════════════════════════════════════════════
+\section{Data and Methodology}
+% ══════════════════════════════════════════════════════════════════
+
+\subsection{Data source}
+
+The data were provided by the Academic Secretary of the FCFM and comprise
+the list of subjects taught from the Fall 2016 period through
+Fall 2023. For each subject, the number of students categorized
+by their final grade (on a 0--10 scale, where 6 is the minimum passing
+grade) was recorded, organized by NRC (group). Grades were grouped into
+levels 5, 6, 7, 8, 9, and 10, where grade 5 represents failure
+(in accordance with academic regulations \cite{academic_regulations}).
+
+\subsection{Selection criteria}
+
+From the total available data, the following filters were applied:
+\begin{enumerate}
+\item Only subjects that are part of the Physics and Applied Physics
+degree programs were included.
+\item Periods corresponding to the COVID-19 pandemic
+(Spring 2020, Fall 2020, Spring 2021, Fall 2021) were excluded.
+\item Subjects belonging to the Minerva plan and previous study plans
+were discarded.
+\end{enumerate}
+
+\bigskip
+\noindent The exclusion of pandemic periods is justified by the disruptive
+change in educational modality (remote and hybrid), which significantly
+affected evaluation conditions and performance. It is important to note
+that this exclusion creates a temporal discontinuity of four semesters (two years)
+between pre-pandemic data (Fall 2019) and post-pandemic data (Spring 2022), which
+must be considered when interpreting trend analyses. The final analyzed
+database comprises 42 subjects with data from up to 11 academic periods,
+totaling approximately 30,000 student records.
+
+\subsection{Definitions}
+
+\textbf{Failure:} A student is considered to have failed when they obtain a
+grade of 5 on the 0--10 scale. This definition is consistent with
+academic regulations and institutional practice. Temporary withdrawals,
+permanent withdrawals, and the ``NP'' (did not take) category
+are not considered in this analysis.
+
+\bigskip
+\noindent \textbf{Failure rate:} For each subject in each period, it is
+calculated as:
+\[
+\text{Failure rate}_i = \frac{\text{Students with grade 5}_i}
+{\text{Total enrolled students}_i}
+\]
+
+\bigskip
+\noindent \textbf{Global failure rate:} To obtain a representative rate for
+each subject across all periods, the weighted average by the
+number of students in each period was used:
+\[
+\bar{p} = \frac{\sum_{i=1}^{n} p_i \cdot N_i}{\sum_{i=1}^{n} N_i}
+\]
+where \(p_i\) is the failure rate in period \(i\) and \(N_i\) is the total
+number of enrolled students in that period. This method prevents periods
+with few students from having the same weight as those with many students.
+
+\subsection{Statistical methods}
+
+To evaluate whether there are statistically significant differences in the
+failure rates between academic periods, the following methods were applied:
+
+\subsubsection{$\chi^2$ test of homogeneity}
+
+For each subject, a $2 \times k$ contingency table
+(pass/fail $\times$ period) was constructed and the chi-square test was
+applied to evaluate whether the failure proportion is independent of the period.
+This test directly answers the question: does the failure rate vary
+significantly across academic periods?
+
+The $\chi^2$ homogeneity test evaluates whether the proportion of
+passing/failing students is independent of the academic period. A small $p$
+value ($< 0.05$) indicates that the failure rate is not constant across periods,
+suggesting that factors such as the instructor, schedule, or student profile
+vary between semesters. As a measure of effect size, Cram\'er's $V$ is reported,
+which quantifies the magnitude of differences between periods: $V < 0.10$
+indicates a negligible effect, $0.10$--$0.30$ a small effect, $0.30$--$0.50$ a
+medium effect, and $> 0.50$ a large effect.
+
+\subsubsection{$t$-test for Fall vs.\ Spring}
+
+To evaluate the hypothesis that there is a seasonal pattern in the failure
+rates, a Welch $t$-test (which does not assume equal variances) was performed
+comparing the failure rates of Fall periods against Spring periods for each
+subject with sufficient observations.
+
+The Welch $t$-test compares the means of two groups (Fall vs.\ Spring) without
+assuming equal variances. A $p$ value $< 0.05$ indicates that the difference
+between semesters is statistically significant, suggesting that academic
+performance is not independent of the term in which the subject is taught.
+
+\subsubsection{Intra-period dispersion analysis}
+
+For each subject and period, the full distribution of grades across the six
+levels (5--10) was examined. Anomalous distributions were identified,
+particularly bimodal distributions with simultaneous peaks at grades 5 and
+10, which suggest possible grading biases or the presence of subgroups with
+widely disparate performance within the same period.
+
+The coefficient of variation (CV) of the failure rate was calculated for each
+subject as a measure of temporal instability:
+\[
+\text{CV} = \frac{\sigma}{\mu}
+\]
+where $\sigma$ is the standard deviation of the rates between periods and $\mu$ is
+the mean.
+
+The CV is defined as $\sigma/\mu$ and measures the relative dispersion of
+grades. A high CV indicates that grades are highly dispersed (e.g.,
+many 5s and many 10s), while a low CV reflects homogeneous grades. A
+CV $> 0.3$ is considered indicative of high dispersion.
+
+\subsubsection{Cross-subject correlation}
+
+The Pearson correlation matrix between the failure rates of the most
+relevant subjects was computed, using only the periods common to each pair
+of subjects, to identify pairs whose failure rates tend to vary together.
+
+\subsubsection{Mann-Kendall trend test}
+
+To detect monotonic trends in failure rates over time, the non-parametric
+Mann-Kendall test \cite{mann1945, kendall1975} was applied, which does not
+require normality assumptions and is robust to outliers. The test evaluates
+whether there is a monotonic trend in the failure rate over time: $\tau > 0$
+indicates an increasing trend (worsening), $\tau < 0$ indicates a decreasing
+trend (improvement). Additionally, Sen's slope was calculated as an estimator
+of annual change and complemented with simple linear regression to quantify
+the magnitude of the trends.
+
+\subsection{Limitations}
+
+This study has the following limitations that should be considered when
+interpreting the results:
+\begin{itemize}
+\item The data are aggregated by subject and period, not by individual student.
+This prevents tracking individual academic trajectories.
+\item No information is available about the instructor who taught each section,
+the schedule, or the shift, factors that could influence performance.
+\item The study is observational and descriptive; it does not establish causal
+relationships.
+\item The exclusion of pandemic periods creates a temporal discontinuity that
+complicates continuous trend analysis.
+\item Voluntary withdrawals and students who did not take the exam
+are not considered.
+\end{itemize}
+
+% ══════════════════════════════════════════════════════════════════
+\section{General Results}
+% ══════════════════════════════════════════════════════════════════
+
+\subsection{Global overview}
+
+Table~\ref{tab:completa} (in the Appendix) presents the 42 analyzed subjects,
+ordered from highest to lowest according to their weighted global failure rate. The
+results reveal a wide dispersion in the rates, ranging from 2.6\,\%
+(Physics Pedagogy) to 47.1\,\% (Classical Mechanics I).
+
+Figure~\ref{fig:ranking} presents the complete ranking of the 42 subjects,
+clearly showing the distribution of failure rates and the predominance
+of fundamental subjects at the top.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig01_ranking.pdf}
+\caption{Ranking of the 42 analyzed subjects according to their weighted failure
+rate. In red, subjects with rates above 40\,\%; in orange, between
+25\,\% and 40\,\%; in blue, between 15\,\% and 25\,\%; in green, below 15\,\%.}
+\label{fig:ranking}
+\end{figure}
+
+\subsection{Subjects with highest failure rates}
+
+Table~\ref{tab:mayor_reprobacion} shows the ten subjects with the highest
+failure rates. Notably, Classical Mechanics I (47.1\,\%) and Differential Calculus
+(44.1\,\%) stand out, both fundamental subjects taught in the first semesters of the
+degree programs.
+
+\begin{table}[H]
+\centering
+\caption{Subjects with the highest failure rates.}
+\label{tab:mayor_reprobacion}
+\small
+\begin{tabular}{lccr}
+\toprule
+\textbf{Code} & \textbf{Subject} & \textbf{Failure Rate} & \textbf{Avg. Grade} \\
+\midrule
+FISS 001 & Classical Mechanics I                  & 47.1\,\% & 6.51 \\
+MATS 004 & Differential Calculus          & 44.1\,\% & 6.76 \\
+FISS 005 & Classical Mechanics II                 & 36.3\,\% & 6.95 \\
+FISS 002 & Mathematical Methods in the Physical Sciences       & 35.8\,\% & 7.15 \\
+FISS 003 & Foundations of Mathematics          & 34.8\,\% & 6.94 \\
+MATS 008 & Integral Calculus             & 34.1\,\% & 7.08 \\
+FISS 251 & Complex Variables            & 33.6\,\% & 7.20 \\
+FISS 010 & Electromagnetism            & 33.5\,\% & 6.92 \\
+FISS 007 & Advanced Linear Algebra         & 33.2\,\% & 7.18 \\
+FISS 004 & Linear Algebra             & 32.7\,\% & 7.05 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Subjects with lowest failure rates}
+
+At the opposite end, Table~\ref{tab:menor_reprobacion} shows the subjects with
+the lowest failure rates. Physics Pedagogy (2.6\,\%) and
+Experimental Physics III (5.5\,\%) present the lowest rates, with
+average grades above 9.0.
+
+\begin{table}[H]
+\centering
+\caption{Subjects with the lowest failure rates.}
+\label{tab:menor_reprobacion}
+\small
+\begin{tabular}{lccr}
+\toprule
+\textbf{Code} & \textbf{Subject} & \textbf{Failure Rate} & \textbf{Avg. Grade} \\
+\midrule
+ISFS 200 & Physics Pedagogy           & 2.6\,\% & 9.35 \\
+FISS 260 & Experimental Physics III          & 5.5\,\% & 9.01 \\
+ISFA 201 & Experimental Data Acquisition and Processing       & 5.5\,\% & 8.63 \\
+FGUS 007 & Foreign Language IV             & 8.7\,\% & 8.81 \\
+FGUS 006 & Foreign Language III            & 9.1\,\% & 8.81 \\
+FISS 261 & Experimental Physics IV           & 9.3\,\% & 8.63 \\
+FGUS 005 & Foreign Language II             & 10.5\,\% & 8.92 \\
+FISS 254 & Modern Physics with Laboratory         & 10.8\,\% & 8.43 \\
+FGUS 004 & Foreign Language I              & 11.6\,\% & 9.03 \\
+LFAS 001 & Electronics with Laboratory      & 11.9\,\% & 8.36 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Statistical test results}
+
+Table~\ref{tab:chi_square} presents the results of the $\chi^2$ homogeneity
+test for selected subjects. All fundamental subjects show highly significant
+differences ($p < 0.001$), confirming that failure rates are not homogeneous
+across periods.
+
+\begin{table}[H]
+\centering
+\caption{$\chi^2$ homogeneity test for selected subjects.}
+\label{tab:chi_square}
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Code} & \textbf{Subject} & $\chi^2$ & \textbf{df} & $p$ \\
+\midrule
+FISS 007 & Advanced Linear Algebra        & 200.95 & 8  & $<0.001$ \\
+FISS 001 & Classical Mechanics I                & 164.58 & 10 & $<0.001$ \\
+MATS 004 & Differential Calculus        & 149.80 & 9  & $<0.001$ \\
+FGUS 005 & Foreign Language II        & 139.89 & 10 & $<0.001$ \\
+FISS 002 & Mathematical Methods in the Physical Sciences     & 127.59 & 10 & $<0.001$ \\
+FISS 011 & Experimental Physics II     & 98.15  & 7  & $<0.001$ \\
+FISS 009 & Computational Physics       & 91.13  & 8  & $<0.001$ \\
+FGUS 004 & Foreign Language I         & 90.61  & 10 & $<0.001$ \\
+FISS 005 & Classical Mechanics II               & 82.62  & 9  & $<0.001$ \\
+FGUS 006 & Foreign Language III       & 77.10  & 10 & $<0.001$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ══════════════════════════════════════════════════════════════════
+\section{Analysis by Subject}
+% ══════════════════════════════════════════════════════════════════
+
+\subsection{Differential Calculus (MATS 004)}
+
+Differential Calculus is the first subject in the calculus area and plays a
+fundamental role in the five degree programs of the Faculty. With a global
+failure rate of 44.1\,\% and an average grade of 6.76, it is the second subject
+with the highest failure rate.
+
+Figure~\ref{fig:mats004_timeline} shows the temporal evolution of the pass and
+fail rates. The failure rate varies dramatically between
+periods, from a minimum of 25.1\,\% (Spring 2022) to a maximum of
+85.9\,\% (Fall 2018). This variability is the highest among all analyzed
+subjects.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/fig02_mats004_timeline.pdf}
+\caption{Temporal evolution of the pass/fail rate in Differential Calculus (MATS 004).}
+\label{fig:mats004_timeline}
+\end{figure}
+
+A notable pattern is that Fall periods consistently present much higher
+failure rates than Spring periods of the same year. The average
+Fall vs.\ Spring difference is 32.0 percentage points ($t = 4.49$,
+significant at the 1\,\% level), the highest among all subjects. For example,
+in 2017 the rate went from 27.4\,\% (Spring) to 71.2\,\% (Fall), and in 2018
+from 49.1\,\% to 85.9\,\%. This marked difference suggests that the subject
+could be taught by different instructors each semester.
+
+\subsection{Classical Mechanics I (FISS 001)}
+
+Classical Mechanics I is the first subject in the physics area and registers the
+highest failure rate of all analyzed subjects: 47.1\,\% (global),
+even exceeding Differential Calculus when considering the weighted average.
+
+Figure~\ref{fig:fiss001_timeline} shows the temporal evolution. The
+Mann-Kendall test yields a positive trend ($\tau = 0.236$), although it does not
+reach statistical significance at the 5\,\% level due to the limited sample
+size. Linear regression estimates an increase of 2.9 percentage points per
+year ($R^2 = 0.223$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/fig03_fiss001_timeline.pdf}
+\caption{Temporal evolution of the pass/fail rate in Classical Mechanics I
+(FISS 001). The dashed line shows the estimated linear trend.}
+\label{fig:fiss001_timeline}
+\end{figure}
+
+\subsection{Linear Algebra (FISS 004)}
+
+Linear Algebra and Advanced Linear Algebra (FISS 007) are closely related
+subjects, with the latter being subsequent to the former. The failure rate of
+Linear Algebra varies between 17\,\% and 60\,\%, while Advanced Linear Algebra
+ranges between 10\,\% and 72\,\%. Figure~\ref{fig:fiss004_timeline} shows the
+temporal evolution.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/fig04_fiss004_timeline.pdf}
+\caption{Temporal evolution of the pass/fail rate in Linear Algebra (FISS 004).}
+\label{fig:fiss004_timeline}
+\end{figure}
+
+The $\chi^2$ homogeneity test for Advanced Linear Algebra yields the highest
+value among all subjects ($\chi^2 = 200.95$, df = 8), confirming extreme
+heterogeneity between periods.
+
+\subsection{Foundations of Mathematics (FISS 003)}
+
+Foundations of Mathematics is a fundamental first-semester subject and constitutes
+the basis for Differential Calculus and other mathematics subjects. With a
+failure rate of 34.8\,\% and an average grade of 6.94, it ranks fifth
+in failure rate. The rates vary between 25.5\,\% and 61.5\,\%, showing
+considerable dispersion. Unlike Differential Calculus, the $t$-test between
+Fall and Spring shows no significant differences, suggesting that this
+subject might have a more homogeneous teaching structure.
+
+\subsection{Other relevant subjects}
+
+At the other extreme, Physics Pedagogy (ISFS 200) presents the
+lowest failure rate (2.6\,\%) with an average grade of 9.35. This
+subject, exclusive to the Physics degree program, shows consistently high
+performance. It is followed by Experimental Physics III (5.5\,\%, average 9.01) and
+Experimental Data Acquisition and Processing (5.5\,\%, average 8.63). The
+$\chi^2$ homogeneity test confirms that the differences between periods are not
+significant ($\chi^2 = 3.98$, df = 4, $p > 0.05$), indicating notable
+stability in performance.
+
+An interesting pattern is that experimental and elective subjects tend to have
+the lowest failure rates, while fundamental theoretical subjects show the
+highest.
+
+% ══════════════════════════════════════════════════════════════════
+\section{Intra-Period Dispersion Analysis}
+% ══════════════════════════════════════════════════════════════════
+\label{sec:dispersion}
+
+A complementary dimension to the temporal trend analysis is the study of
+the internal grade distribution within each period. While the
+failure rate (proportion of grade 5 scores) captures one aspect of
+performance, the shape of the full distribution reveals phenomena that a
+one-dimensional metric may conceal.
+
+\subsection{Bimodality in grade distributions}
+
+The distribution of grades across the six levels (5--10) was examined for each
+subject in each period. A distribution is considered potentially
+anomalous when it presents bimodal characteristics, with simultaneous peaks at
+both extremes (grade 5 and 10) and a depression in the intermediate grades,
+suggesting the presence of two subpopulations with very disparate performance within
+the same group.
+
+Figure~\ref{fig:bimodal} shows an extreme example: Experimental Physics I in
+Fall 2018, where 76.9\,\% of students obtained 5 (failed) and the remaining
+23.1\,\% obtained 10 (excellence), with no significant intermediate grades.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{figures/fig08_bimodal_example.pdf}
+\caption{Example of a bimodal distribution: Experimental Physics I, Fall 2018. The
+simultaneous peaks at grade 5 and 10, with no intermediate values, suggest two
+subpopulations with extremely disparate performance.}
+\label{fig:bimodal}
+\end{figure}
+
+Table~\ref{tab:top_bimodal} shows the periods with the most markedly bimodal
+distributions.
+
+\begin{table}[H]
+\centering
+\caption{Periods with the most pronounced bimodal distributions.}
+\label{tab:top_bimodal}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.2cm}ccccr}
+\toprule
+\textbf{Subject} & \textbf{Period} & \textbf{\% Grade 5} & \textbf{\% Grade 10} & \textbf{CV} & \textbf{Type} \\
+\midrule
+Experimental Physics I    & Fall 2018   & 76.9 & 23.1 & 1.121 & Extreme \\
+Foreign Language I       & Spring 2022 & 50.0 & 18.2 & 1.127 & Extreme \\
+Critical and Complex Thinking                      & Spring 2018 & 45.5 & 18.2 & 0.520 & High \\
+Complex Variables         & Spring 2022 & 44.3 & 17.0 & 0.442 & High \\
+Integral Calculus        & Fall 2023   & 43.5 & 19.7 & 0.341 & Moderate \\
+Mathematical Methods in the Physical Sciences  & Fall 2022   & 42.6 & 15.1 & 0.375 & High \\
+Humanities and Social Formation & Fall 2018   & 40.0 & 40.0 & 0.679 & Extreme \\
+Differential Calculus     & Spring 2023 & 39.7 & 16.1 & 0.381 & Moderate \\
+Linear Algebra        & Fall 2019   & 38.6 & 16.7 & 0.357 & Moderate \\
+Special Functions and Math. Physics      & Spring 2022 & 30.4 & 37.5 & 0.312 & Moderate \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Coefficient of variation and failure rate}
+
+Figure~\ref{fig:dispersion} relates the coefficient of variation (CV) of each
+subject to its mean failure rate. It is observed that subjects with lower
+failure rates tend to have high CVs, which is a statistical artifact caused by
+dividing by a small mean. However, cases such as Experimental Physics I
+(mean failure rate 18.9\,\%, CV 1.121) indicate genuine instability.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/fig05_dispersion.pdf}
+\caption{Relationship between the coefficient of variation (CV) and the mean failure
+rate of each subject. The color indicates the mean failure rate.}
+\label{fig:dispersion}
+\end{figure}
+
+Table~\ref{tab:cv} presents the subjects with the highest temporal variability.
+
+\begin{table}[H]
+\centering
+\caption{Subjects with the highest variability in failure rate between periods.}
+\label{tab:cv}
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Subject} & \textbf{Mean CV} & \textbf{Max CV} & \textbf{Peak Period} \\
+\midrule
+Foreign Language I       & 1.127 & 1.520 & Spring 2022 \\
+Experimental Physics I   & 1.121 & 1.740 & Fall 2018 \\
+Foreign Language III     & 1.106 & 1.430 & Fall 2017 \\
+Physics Pedagogy & 1.030 & 1.210 & Spring 2018 \\
+Thermodynamics           & 1.003 & 1.410 & Fall 2019 \\
+Foreign Language IV      & 1.001 & 1.380 & Fall 2022 \\
+Foreign Language II      & 0.989 & 1.320 & Fall 2016 \\
+Design and Optimization of Experiments& 0.912 & 1.140 & Fall 2023 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Grade capping}
+
+A phenomenon related to grade distribution is the presence of
+``grade capping,'' where a significant proportion of students is concentrated
+in the minimum passing grades (6 and 7). Figure~\ref{fig:capping} illustrates
+several cases where this concentration is particularly marked.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/fig10_capping.pdf}
+\caption{Examples of grade capping: concentration of students at
+grades 6 and 7, with low representation at higher levels.}
+\label{fig:capping}
+\end{figure}
+
+The presence of bimodal distributions, combined with high variability between
+periods and grade capping, suggests that a significant portion of the observed
+variance could be attributed to differences in grading criteria
+between instructors. This phenomenon is particularly relevant in subjects such as
+Experimental Physics I, where the difference between periods can exceed 70
+percentage points in the failure rate.
+
+% ══════════════════════════════════════════════════════════════════
+\section{Fall/Spring Pattern: Dual-Instructor Hypothesis}
+% ══════════════════════════════════════════════════════════════════
+\label{sec:fallspring}
+
+\subsection{Motivation for the analysis}
+
+During the exploratory data analysis, it was observed that several subjects
+showed a recurring pattern: the failure rates in Fall
+periods systematically differed from those in Spring. Since study
+plans typically assign different sections of the same subject to different
+instructors each semester, these differences could reflect, at least in part,
+differences in grading criteria and standards among the instructors who teach
+the subject in each term.
+
+\subsection{Results}
+
+Figure~\ref{fig:fallspring} shows a visual comparison of the mean failure
+rates in Fall vs.\ Spring for the 12 subjects with the largest difference.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig06_fallspring.pdf}
+\caption{Comparison of failure rates between Fall and Spring
+periods for the 12 subjects with the largest absolute difference. Labels indicate
+the difference in percentage points (pp).}
+\label{fig:fallspring}
+\end{figure}
+
+Table~\ref{tab:fallspring} presents the 10 subjects with the most pronounced
+differences.
+
+\begin{table}[H]
+\centering
+\caption{Fall vs.\ Spring differences in failure rate (top 10, Welch
+$t$-test).}
+\label{tab:fallspring}
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Subject} & \textbf{Fall} & \textbf{Spring} & \textbf{Difference} & \textbf{$t$} \\
+\midrule
+MATS 004 (Differential Calculus)   & 67.3\,\% & 35.3\,\% & +32.0\,\% & 4.49** \\
+FISS 004 (Linear Algebra)       & 52.2\,\% & 29.1\,\% & +23.1\,\% & 4.32** \\
+FISS 009 (Computational Physics)  & 12.1\,\% & 34.7\,\% & $-$22.6\,\% & $-$5.33** \\
+FISS 007 (Advanced Linear Algebra)       & 31.0\,\% & 50.6\,\% & $-$19.6\,\% & $-$1.45 \\
+LFAS 002 (Vector Calculus)      & 31.7\,\% & 12.9\,\% & +18.8\,\% & 1.48 \\
+MATS 015 (Ordinary Differential Equations) & 35.7\,\% & 19.2\,\% & +16.5\,\% & 1.67 \\
+LFAS 001 (Electronics with Laboratory)   & 8.2\,\%  & 24.7\,\% & $-$16.5\,\% & $-$2.13* \\
+FGUS 002 (Critical and Complex Thinking)                    & 18.4\,\% & 34.3\,\% & $-$15.9\,\% & $-$1.96 \\
+FGUS 005 (Foreign Language II)    & 3.9\,\%  & 19.7\,\% & $-$15.7\,\% & $-$3.12* \\
+FISS 001 (Classical Mechanics I)            & 47.3\,\% & 34.2\,\% & +13.2\,\% & 1.50 \\
+\bottomrule
+\multicolumn{5}{l}{\footnotesize ** $p < 0.01$, * $p < 0.05$} \\
+\end{tabular}
+\end{table}
+
+\subsection{Interpretation}
+
+The most notable cases are:
+
+\begin{enumerate}
+\item \textbf{Differential Calculus (MATS 004):} This is the most extreme case, with a
+difference of 32.0 percentage points (Fall 67.3\,\% vs.\ Spring 35.3\,\%,
+$p < 0.01$). This difference persists across all analyzed years, which
+suggests a structural rather than random factor.
+
+\item \textbf{Linear Algebra (FISS 004):} The second largest difference
+(23.1\,\%, $p < 0.01$) follows the same pattern: higher failure in Fall.
+
+\item \textbf{Computational Physics (FISS 009):} This is the most atypical
+case: the direction of the difference is reversed, with higher failure in Spring
+(34.7\,\% vs.\ 12.1\,\%, $p < 0.01$). This rules out that the difference is
+simply due to the profile of incoming students.
+\end{enumerate}
+
+\subsection{``Dual-instructor'' hypothesis}
+
+The evidence presented suggests that, at least for subjects with significant
+and consistent differences between semesters, it is plausible that the
+assignment of different instructors per academic term is a relevant factor. This
+hypothesis is supported by: (1) the temporal consistency of the differences,
+(2) their magnitude (>20 pp), and (3) the reversal of the direction in
+Computational Physics, which rules out an explanation based solely on the
+student profile.
+
+Confirming this hypothesis would require section-level (instructor) data,
+which are not available in the current dataset.
+
+% ══════════════════════════════════════════════════════════════════
+\section{Cross-Subject Correlations}
+% ══════════════════════════════════════════════════════════════════
+\label{sec:correlations}
+
+\subsection{Methodology}
+
+To explore the relationships between the failure rates of different subjects,
+the Pearson correlation matrix was computed using the common periods
+for each pair of subjects. Figure~\ref{fig:correlation_heatmap} presents the
+correlation heatmap. The heatmap includes a representative subset of the
+Physics and Applied Physics subjects (approximately 20 subjects), avoiding
+overloading the visualization with all 42 subjects.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/fig07_correlation_heatmap.pdf}
+\caption{Pearson correlation heatmap between failure rates of
+selected subjects. Red tones indicate positive correlation; blue tones,
+negative.}
+\label{fig:correlation_heatmap}
+\end{figure}
+
+\subsection{Main results}
+
+Table~\ref{tab:correlations} shows the strongest correlations between pairs
+of subjects, with emphasis on relationships among Physics and
+Applied Physics subjects.
+
+\begin{table}[H]
+\centering
+\caption{Strongest correlations between failure rates.}
+\label{tab:correlations}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{5.2cm}cc}
+\toprule
+\textbf{Subject 1} & \textbf{Subject 2} & \textbf{Pearson $r$} & $p$ \\
+\midrule
+FISS 251 (Complex Variables)               & FISS 257 (Analytical Mechanics)        & 0.965 & $<0.001$ \\
+FISS 256 (Quantum Mechanics)            & FISS 259 (Statistical Mechanics)    & 0.957 & $<0.001$ \\
+FISS 256 (Quantum Mechanics)            & FISS 258 (Electrodynamics)           & 0.950 & $<0.001$ \\
+FISS 250 (Probability and Statistics)         & FISS 253 (Optics)                     & 0.900 & $<0.001$ \\
+FISS 008 (Molecular Physics)              & FISS 254 (Modern Physics with Laboratory)   & 0.893 & $<0.001$ \\
+FISS 257 (Analytical Mechanics)             & FISS 258 (Electrodynamics)           & 0.892 & $<0.001$ \\
+FISS 255 (Thermodynamics)                 & MATS 015 (Ordinary Differential Equations)     & 0.887 & $<0.001$ \\
+ISFA 200 (Design and Optimization of Experiments)     & ISFA 202 (Simulation of Physical Systems) & 0.909 & $<0.001$ \\
+ISFA 200 (Design and Optimization of Experiments)     & FISS 254 (Modern Physics with Laboratory)   & 0.879 & $<0.001$ \\
+FISS 006 (Experimental Physics I)          & LFAS 251 (Mathematical Methods for Physics)      & 0.819 & $<0.001$ \\
+% Foreign languages (high correlations but less relevant)
+FGUS 004--007 (Foreign Languages I--IV) & -- & 0.807--0.986 & $<0.001$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Interpretation}
+
+The following main correlation patterns were identified:
+
+\begin{enumerate}
+\item \textbf{Physics (FISS) subjects:} Advanced theoretical physics subjects
+show very high correlations among themselves
+($r > 0.85$ in several pairs). Complex Variables and Analytical Mechanics
+($r = 0.965$), Quantum Mechanics with Statistical Mechanics ($r = 0.957$) and
+Electrodynamics ($r = 0.950$) top the list.
+This indicates that failure in these subjects moves as a block:
+when one rises, all tend to rise, suggesting cohort effects on the
+student population in advanced semesters.
+
+\item \textbf{Applied Physics elective subjects:} Design and Optimization of Experiments (ISFA 200), Simulation of Physical Systems (ISFA 202), and Modern Physics with Laboratory (FISS 254) show high correlations among
+themselves ($r > 0.85$), probably because they are taken by a similar
+subset of students.
+
+\item \textbf{Experimental subjects:} Experimental Physics I shows moderate
+correlations with theoretical subjects ($r \approx 0.82$), which could
+reflect the influence of practical skills on overall academic performance.
+
+\item \textbf{Foreign languages:} The foreign language subjects (FGUS 004--007)
+also present very high correlations among themselves ($r > 0.80$), suggesting
+common institutional factors. However, these correlations respond to the
+structure of the study plan (same area, taken in sequence) and are less
+relevant for understanding the dynamics of failure in disciplinary subjects.
+\end{enumerate}
+
+% ══════════════════════════════════════════════════════════════════
+\section{Temporal Trends}
+% ══════════════════════════════════════════════════════════════════
+\label{sec:trends}
+
+\subsection{Mann-Kendall test and linear regression}
+
+To formally evaluate the presence of monotonic trends in failure
+rates over time, the non-parametric Mann-Kendall test \cite{mann1945,
+kendall1975} was applied. Complementarily, simple linear regression models
+were fitted with the failure rate as the dependent variable
+and time as the predictor.
+
+Figure~\ref{fig:trends} shows the observed trends in the selected
+subjects.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig09_trend.pdf}
+\caption{Temporal trends in selected subjects. The blue dashed line
+shows the linear regression; the slope ($m$) is indicated in percentage points
+per year.}
+\label{fig:trends}
+\end{figure}
+
+Table~\ref{tab:mannkendall} shows the results of the Mann-Kendall test.
+
+\begin{table}[H]
+\centering
+\caption{Mann-Kendall test for trends in failure rate.}
+\label{tab:mannkendall}
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Subject} & \textbf{Kendall $\tau$} & $p$ & \textbf{Direction} \\
+\midrule
+FGUS 007 (Foreign Language IV)     & 0.491 & 0.021 & Increasing* \\
+MATS 015 (Ordinary Differential Equations)  & 0.571 & 0.032 & Increasing* \\
+MATS 008 (Integral Calculus)        & 0.444 & 0.059 & Increasing \\
+FISS 255 (Thermodynamics)          & 0.600 & 0.066 & Increasing \\
+FISS 258 (Electrodynamics)        & 0.600 & 0.110 & Increasing \\
+FISS 010 (Electromagnetism)        & 0.429 & 0.087 & Increasing \\
+MATS 014 (Multivariable Integral Calculus)    & 0.429 & 0.115 & Increasing \\
+FISS 256 (Quantum Mechanics)     & 0.400 & 0.231 & Increasing \\
+FGUS 006 (Foreign Language III)    & 0.400 & 0.051 & Increasing \\
+FISS 261 (Experimental Physics IV) & $-$0.600 & 0.066 & Decreasing \\
+FISS 254 (Modern Physics with Laboratory) & $-$0.333 & 0.184 & Decreasing \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize * $p < 0.05$} \\
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:regression} presents the results of the linear regression.
+
+\begin{table}[H]
+\centering
+\caption{Linear regression of failure rate vs.\ time.}
+\label{tab:regression}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.0cm}cccc}
+\toprule
+\textbf{Subject} & \textbf{Slope (\%/year)} & \textbf{$R^2$} & $p$ & \textbf{Direction} \\
+\midrule
+FISS 256 (Quantum Mechanics)      & +5.81\,\% & 0.781 & 0.020 & Increasing* \\
+FISS 255 (Thermodynamics)            & +5.06\,\% & 0.633 & 0.058 & Increasing \\
+MATS 015 (Ordinary Differential Equations)   & +5.41\,\% & 0.589 & 0.047 & Increasing* \\
+MATS 008 (Integral Calculus)         & +2.24\,\% & 0.575 & 0.023 & Increasing* \\
+FISS 258 (Electrodynamics)          & +3.32\,\% & 0.570 & 0.121 & Increasing \\
+FISS 261 (Experimental Physics IV)  & $-$1.74\,\% & 0.603 & 0.051 & Decreasing \\
+FGUS 007 (Foreign Language IV)      & +1.79\,\% & 0.492 & 0.032 & Increasing* \\
+FISS 002 (Mathematical Methods in the Physical Sciences)  & +4.26\,\% & 0.417 & 0.067 & Increasing \\
+FISS 254 (Modern Physics with Laboratory) & $-$2.76\,\% & 0.269 & 0.237 & Decreasing \\
+FISS 001 (Classical Mechanics I)              & +2.87\,\% & 0.223 & 0.230 & Increasing \\
+\bottomrule
+\multicolumn{5}{l}{\footnotesize * $p < 0.05$} \\
+\end{tabular}
+\end{table}
+
+\subsection{Significant trends}
+
+Of the 42 subjects analyzed, two show statistically significant
+trends at the 5\,\% level according to the Mann-Kendall test:
+
+\begin{enumerate}
+\item \textbf{Foreign Language IV (FGUS 007):} Increasing trend ($\tau = 0.491$,
+$p = 0.021$). The failure rate has consistently increased
+throughout the analyzed period.
+
+\item \textbf{Ordinary Differential Equations (MATS 015):} Increasing trend
+($\tau = 0.571$, $p = 0.032$). This subject shows the highest absolute increase
+in the failure rate (+5.41\,\% annually according to linear regression).
+\end{enumerate}
+
+Several additional subjects show suggestive trends ($p < 0.10$): Integral Calculus ($\tau = 0.444$, $p = 0.059$), Thermodynamics ($\tau = 0.600$, $p = 0.066$),
+and Experimental Physics IV ($\tau = -0.600$, $p = 0.066$, decreasing).
+
+Classical Mechanics I (FISS 001) shows an increasing trend that, although not
+statistically significant ($\tau = 0.236$), is concerning: the rates in
+post-pandemic periods (Fall 2022: 67.7\,\%, Fall 2023: 66.4\,\%) double
+those observed in some pre-pandemic periods (Spring 2018: 20.4\,\%,
+Spring 2019: 22.9\,\%).
+
+% ══════════════════════════════════════════════════════════════════
+\section{Discussion}
+% ══════════════════════════════════════════════════════════════════
+
+\subsection{Interpretation of results}
+
+The results of this analysis reveal a clear structure in the academic
+performance at the FCFM: fundamental mathematics and physics
+subjects consistently present the highest failure rates, while
+experimental, elective, and language subjects show the lowest. This pattern
+is consistent with the literature on STEM education \cite{freeman2014, ruiz2018}.
+
+The temporal variability observed in the failure rates is notable. The
+intra-period dispersion analysis revealed bimodal distributions in several
+subjects, suggesting the coexistence of subgroups with widely disparate
+performance within the same period.
+
+\subsection{The Fall/Spring pattern}
+
+The differences between Fall and Spring periods constitute one of the most
+significant findings. The ``dual-instructor'' hypothesis proposes that these
+differences could reflect the assignment of different instructors to each
+semester. However, it is important to consider alternative explanations:
+
+\begin{itemize}
+\item \textbf{Incoming student profile:} Students who begin their
+degree in Fall might have a different preparation from those who begin in
+Spring.
+\item \textbf{Cohort effect:} The differences could be due to specific
+characteristics of each cohort.
+\item \textbf{Institutional factors:} The distribution of schedules, group
+sizes, or available resources could differ between semesters.
+\end{itemize}
+
+The presence of subjects where the direction of the difference is reversed
+(Computational Physics) suggests that the phenomenon cannot be explained
+solely by the student profile and reinforces the relevance of
+investigating the instructor factor.
+
+\subsection{Implications for curricular reform}
+
+The findings of this study have direct implications for the reform of the
+2016 Study Plan:
+
+\begin{enumerate}
+\item \textbf{Strengthening fundamental subjects.} The high failure
+rates in Differential Calculus and Classical Mechanics I suggest the need to review
+the content, teaching methodologies, and grading criteria in
+these subjects.
+
+\item \textbf{Remedial programs.} The high failure rate in Foundations of Mathematics and Differential Calculus indicates that incoming students could
+benefit from remedial programs or more robust preparatory courses.
+
+\item \textbf{Prerequisite review.} The relationship between Linear Algebra and
+Advanced Linear Algebra suggests that it may be necessary to reinforce the
+prerequisites or implement knowledge verification mechanisms.
+
+\item \textbf{Standardization of grading criteria.} The evidence of
+bimodal distributions and the Fall/Spring pattern suggest that the grading
+criteria among instructors could benefit from greater standardization.
+\end{enumerate}
+
+% ══════════════════════════════════════════════════════════════════
+\section{Conclusions and Recommendations}
+% ══════════════════════════════════════════════════════════════════
+
+\subsection{Conclusions}
+
+Based on the detailed analysis of the pass and fail rates in the
+Physics and Applied Physics degree programs at the FCFM, the following conclusions
+are presented:
+
+\begin{enumerate}
+\item \textbf{High failure rates in fundamental subjects.} The subjects of
+Classical Mechanics I (47.1\,\%), Differential Calculus (44.1\,\%), Classical Mechanics II
+(36.3\,\%), Mathematical Methods in the Physical Sciences (35.8\,\%), and Foundations of Mathematics
+(34.8\,\%) present the highest failure rates. These subjects
+constitute the theoretical foundation of the degree programs and their high
+failure rate represents a significant bottleneck for academic progression.
+
+\item \textbf{Significant variability between periods.} The failure rate of a
+single subject can vary by more than 50 percentage points between different
+periods. $\chi^2$ homogeneity tests confirm that these differences are
+statistically significant in most subjects ($p < 0.001$).
+
+\item \textbf{Significant seasonal pattern.} In Differential Calculus and
+Linear Algebra, Fall periods systematically present much
+higher failure rates than Spring periods (differences of 32.0 and
+23.1 percentage points respectively, both $p < 0.01$). This pattern suggests the
+possible presence of different instructors per semester (``dual-instructor''
+hypothesis).
+
+\item \textbf{Intra-period bimodal distributions.} Periods with markedly
+bimodal grade distributions (simultaneous peaks at
+grade 5 and 10) were identified, suggesting the coexistence of subgroups with
+widely disparate performance within the same period.
+
+\item \textbf{Emerging temporal trends.} Two subjects show significant
+increasing trends: Foreign Language IV ($\tau = 0.491$, $p = 0.021$) and
+Ordinary Differential Equations ($\tau = 0.571$, $p = 0.032$).
+
+\item \textbf{Cross-subject correlations.} Foreign language subjects
+show extremely high correlations ($r > 0.80$), suggesting common
+institutional factors.
+
+\item \textbf{Low failure rate in experimental and elective subjects.} Experimental,
+elective, and language subjects consistently show the lowest
+failure rates and the highest average grades.
+
+\end{enumerate}
+
+\subsection{Recommendations}
+
+Based on the findings of this study, the following recommendations
+are proposed for the reform of the 2016 Study Plan:
+
+\begin{enumerate}
+\item \textbf{Strengthen initial preparation.} Implement a preparatory course
+or remedial program in mathematics and physics for incoming
+students, with emphasis on the fundamental concepts of Differential Calculus and
+Classical Mechanics I.
+
+\item \textbf{Review teaching methodologies.} Evaluate and diversify
+pedagogical strategies in subjects with the highest failure
+rate, incorporating elements of active learning, formative assessment, and peer
+tutoring \cite{freeman2014}.
+
+\item \textbf{Standardize grading criteria.} Establish common grading
+criteria among instructors teaching the same subject, particularly in
+those where a marked seasonal pattern is observed.
+
+\item \textbf{Establish monitoring mechanisms.} Implement a continuous
+monitoring system for failure rates by subject and period, enabling
+early identification of deviations and corrective actions.
+
+\item \textbf{Strengthen linkage between preceding and subsequent subjects.}
+Ensure that the content and standards of subjects that are prerequisites
+are aligned, particularly in the Linear Algebra--Advanced Linear Algebra
+sequence.
+
+\item \textbf{Analyze the impact of the pandemic.} Conduct a complementary study
+comparing pre-pandemic (2016--2019) with post-pandemic (2022--2023)
+performance to evaluate the lagged effects of remote education.
+
+\item \textbf{Investigate the instructor factor.} Conduct a specific study
+relating failure rates to the instructor who taught each section,
+to confirm or refute the ``dual-instructor'' hypothesis.
+
+\item \textbf{Expand the scope of the study.} Include individual student-level
+data to enable academic trajectory analysis and evaluation of the
+impact of specific interventions.
+\end{enumerate}
+
+% ══════════════════════════════════════════════════════════════════
+\begin{thebibliography}{99}
+% ══════════════════════════════════════════════════════════════════
+
+\bibitem{academic_regulations}
+\textit{General Academic Evaluation Regulations}.
+Academic regulations, 2016.
+
+\bibitem{tinto1993}
+V.~Tinto.
+\textit{Leaving College: Rethinking the Causes and Cures of Student Attrition}.
+2nd ed., University of Chicago Press, 1993.
+
+\bibitem{seymour1997}
+E.~Seymour and N.~M.~Hewitt.
+\textit{Talking About Leaving: Why Undergraduates Leave the Sciences}.
+Westview Press, 1997.
+
+\bibitem{freeman2014}
+S.~Freeman, S.~L.~Eddy, M.~McDonough, M.~K.~Smith, N.~Okoroafor, H.~Jordt, and
+M.~P.~Wenderoth.
+``Active learning increases student performance in science, engineering, and
+mathematics.''
+\textit{Proceedings of the National Academy of Sciences}, vol.~111, no.~23,
+pp.~8410--8415, 2014.
+
+\bibitem{instituto2020}
+ANUIES.
+\textit{Higher education in Mexico: Indicators and trends}.
+ANUIES, 2020.
+
+\bibitem{ocde2019}
+OECD.
+\textit{PISA 2018 Results: Combined Executive Summaries}.
+OECD Publishing, 2019.
+
+\bibitem{ruiz2018}
+C.~Ruiz, J.~Hern\'andez, and E.~Garc\'ia.
+``Factors associated with failure in university students in STEM
+areas.''
+\textit{Revista de Educaci\'on Superior}, vol.~47, no.~187, pp.~89--112, 2018.
+
+\bibitem{agresti2018}
+A.~Agresti.
+\textit{An Introduction to Categorical Data Analysis}.
+3rd ed., Wiley, 2018.
+
+\bibitem{mann1945}
+H.~B.~Mann.
+``Nonparametric tests against trend.''
+\textit{Econometrica}, vol.~13, no.~3, pp.~245--259, 1945.
+
+\bibitem{kendall1975}
+M.~G.~Kendall.
+\textit{Rank Correlation Methods}.
+4th ed., Charles Griffin, 1975.
+
+\end{thebibliography}
+
+% ══════════════════════════════════════════════════════════════════
+\begin{appendices}
+% ══════════════════════════════════════════════════════════════════
+
+\section{Complete table of analyzed subjects}
+
+\small
+\begin{longtable}{llccr}
+\caption{All analyzed subjects, ordered by failure rate.}
+\label{tab:completa}\\
+\toprule
+\textbf{Code} & \textbf{Subject} & \textbf{Prog.} &
+\textbf{Fail} & \textbf{Grade} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{c}{\tablename\ \thetable{} (Continued)}\\
+\toprule
+\textbf{Code} & \textbf{Subject} & \textbf{Prog.} &
+\textbf{Fail} & \textbf{Grade} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+FISS 001 & Classical Mechanics I                     & F/FAP & 47.1\,\% & 6.51\\
+MATS 004 & Differential Calculus             & F/FAP & 44.1\,\% & 6.76\\
+FISS 005 & Classical Mechanics II                    & F/FAP & 36.3\,\% & 6.95\\
+FISS 002 & Mathematical Methods in the Physical Sciences          & F/FAP & 35.8\,\% & 7.15\\
+FISS 003 & Foundations of Mathematics             & F/FAP & 34.8\,\% & 6.94\\
+MATS 008 & Integral Calculus                & F/FAP & 34.1\,\% & 7.08\\
+FISS 251 & Complex Variables               & F     & 33.6\,\% & 7.20\\
+FISS 010 & Electromagnetism                & F/FAP & 33.5\,\% & 6.92\\
+FISS 007 & Advanced Linear Algebra            & F/FAP & 33.2\,\% & 7.18\\
+FISS 004 & Linear Algebra                & F/FAP & 32.7\,\% & 7.05\\
+MATS 015 & Ordinary Differential Equations      & F/FAP & 29.8\,\% & 7.61\\
+MATS 013 & Multivariable Differential Calculus & F     & 29.5\,\% & 7.48\\
+LFAS 251 & Mathematical Methods for Physics             & FAP   & 27.9\,\% & 7.65\\
+FISS 258 & Electrodynamics                 & F/FAP & 27.2\,\% & 7.51\\
+FISS 256 & Quantum Mechanics               & F/FAP & 25.2\,\% & 7.48\\
+MATS 014 & Multivariable Integral Calculus  & F     & 25.0\,\% & 7.73\\
+FISS 257 & Analytical Mechanics                & F/FAP & 25.0\,\% & 7.51\\
+FISS 253 & Optics                          & F/FAP & 23.2\,\% & 7.67\\
+LFAS 002 & Vector Calculus               & FAP   & 21.2\,\% & 7.86\\
+FISS 259 & Statistical Mechanics             & F/FAP & 20.7\,\% & 7.65\\
+FISS 009 & Computational Physics            & F/FAP & 19.4\,\% & 7.84\\
+FGUS 002 & Critical and Complex Thinking                            & F/FAP & 19.0\,\% & 8.20\\
+FISS 252 & Special Functions and Math. Physics            & F     & 18.0\,\% & 7.98\\
+FISS 255 & Thermodynamics                   & F     & 17.9\,\% & 7.71\\
+LFAS 250 & Thermal Physics                  & FAP   & 17.5\,\% & 7.90\\
+ISFA 202 & Simulation of Physical Systems     & FAP   & 17.5\,\% & 8.41\\
+FISS 011 & Experimental Physics II          & F/FAP & 17.3\,\% & 8.00\\
+FISS 250 & Probability and Statistics      & F     & 16.9\,\% & 8.18\\
+FGUS 001 & Humanities and Social Formation       & F/FAP & 14.8\,\% & 8.51\\
+FISS 006 & Experimental Physics I           & F/FAP & 14.3\,\% & 8.38\\
+ISFA 200 & Design and Optimization of Experiments        & FAP   & 13.4\,\% & 8.44\\
+FISS 008 & Molecular Physics                & F     & 13.2\,\% & 7.94\\
+LFAS 001 & Electronics with Laboratory     & FAP   & 11.9\,\% & 8.36\\
+FGUS 004 & Foreign Language I             & F/FAP & 11.6\,\% & 9.03\\
+FISS 254 & Modern Physics with Laboratory         & F/FAP & 10.8\,\% & 8.43\\
+FGUS 005 & Foreign Language II            & F/FAP & 10.5\,\% & 8.92\\
+FISS 261 & Experimental Physics IV          & F/FAP & 9.3\,\%  & 8.63\\
+FGUS 006 & Foreign Language III           & F/FAP & 9.1\,\%  & 8.81\\
+FGUS 007 & Foreign Language IV            & F/FAP & 8.7\,\%  & 8.81\\
+ISFA 201 & Experimental Data Acquisition and Processing     & FAP   & 5.5\,\%  & 8.63\\
+FISS 260 & Experimental Physics III         & F/FAP & 5.5\,\%  & 9.01\\
+ISFS 200 & Physics Pedagogy          & F     & 2.6\,\%  & 9.35\\
+\end{longtable}
+
+\newpage
+\section{Complete results of the $\chi^2$ homogeneity test}
+
+\begin{longtable}{lccc}
+\caption{$\chi^2$ homogeneity test for all subjects.}
+\label{tab:chi_square_full}\\
+\toprule
+\textbf{Subject} & $\chi^2$ & \textbf{df} & $p$ \\
+\midrule
+\endfirsthead
+\multicolumn{4}{c}{\tablename\ \thetable{} (Continued)}\\
+\toprule
+\textbf{Subject} & $\chi^2$ & \textbf{df} & $p$ \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+FGUS 001 (Humanities and Social Formation)      & 25.16  & 9  & $<0.001$ \\
+FGUS 002 (Critical and Complex Thinking)                       & 51.04  & 10 & $<0.001$ \\
+FGUS 004 (Foreign Language I)        & 90.61  & 10 & $<0.001$ \\
+FGUS 005 (Foreign Language II)       & 139.89 & 10 & $<0.001$ \\
+FGUS 006 (Foreign Language III)      & 77.10  & 10 & $<0.001$ \\
+FGUS 007 (Foreign Language IV)       & 30.62  & 10 & $<0.001$ \\
+FISS 001 (Classical Mechanics I)               & 164.58 & 10 & $<0.001$ \\
+FISS 002 (Mathematical Methods in the Physical Sciences)    & 127.59 & 10 & $<0.001$ \\
+FISS 003 (Foundations of Mathematics)      & 41.71  & 10 & $<0.001$ \\
+FISS 004 (Linear Algebra)           & 71.28  & 9  & $<0.001$ \\
+FISS 005 (Classical Mechanics II)              & 82.62  & 9  & $<0.001$ \\
+FISS 006 (Experimental Physics I)     & 68.87  & 9  & $<0.001$ \\
+FISS 007 (Advanced Linear Algebra)       & 200.95 & 8  & $<0.001$ \\
+FISS 008 (Molecular Physics)          & 45.50  & 8  & $<0.001$ \\
+FISS 009 (Computational Physics)      & 91.13  & 8  & $<0.001$ \\
+FISS 010 (Electromagnetism)          & 29.18  & 7  & $<0.001$ \\
+FISS 011 (Experimental Physics II)    & 98.15  & 7  & $<0.001$ \\
+FISS 250 (Probability and Statistics)    & 6.54   & 6  & $0.365$ \\
+FISS 251 (Complex Variables)          & 11.09  & 5  & $0.049$ \\
+FISS 252 (Special Functions and Math. Physics)       & 16.34  & 5  & $0.006$ \\
+FISS 253 (Optics)                    & 37.68  & 6  & $<0.001$ \\
+FISS 254 (Modern Physics with Laboratory)   & 31.61  & 6  & $<0.001$ \\
+FISS 255 (Thermodynamics)             & 34.99  & 5  & $<0.001$ \\
+FISS 256 (Quantum Mechanics)        & 11.30  & 4  & $0.023$ \\
+FISS 257 (Analytical Mechanics)         & 4.91   & 5  & $0.427$ \\
+FISS 258 (Electrodynamics)           & 7.96   & 4  & $0.093$ \\
+FISS 260 (Experimental Physics III)   & 11.84  & 6  & $0.065$ \\
+FISS 261 (Experimental Physics IV)     & 7.37   & 5  & $0.195$ \\
+ISFA 200 (Design and Optimization of Experiments)   & 24.03  & 6  & $<0.001$ \\
+ISFA 201 (Experimental Data Acquisition and Processing)   & 1.82   & 5  & $0.873$ \\
+ISFA 202 (Simulation of Physical Systems) & 10.01  & 4  & $0.040$ \\
+ISFS 200 (Physics Pedagogy)   & 3.98   & 4  & $0.408$ \\
+LFAS 001 (Electronics with Laboratory)      & 26.99  & 8  & $<0.001$ \\
+LFAS 002 (Vector Calculus)          & 39.44  & 7  & $<0.001$ \\
+LFAS 250 (Thermal Physics)           & 6.37   & 5  & $0.272$ \\
+LFAS 251 (Mathematical Methods for Physics)       & 44.17  & 6  & $<0.001$ \\
+MATS 004 (Differential Calculus)        & 149.80 & 9  & $<0.001$ \\
+MATS 008 (Integral Calculus)           & 19.04  & 8  & $0.015$ \\
+MATS 013 (Multivariable Differential Calculus)   & 29.49  & 7  & $<0.001$ \\
+MATS 014 (Multivariable Integral Calculus)   & 16.07  & 6  & $0.013$ \\
+MATS 015 (Ordinary Differential Equations)  & 72.31  & 7  & $<0.001$ \\
+\end{longtable}
+
+\end{appendices}
+
+\end{document}
